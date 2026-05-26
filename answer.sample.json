@@ -1,0 +1,32 @@
+[
+  {
+    "question": 1,
+    "answer": "The mitochondria is the powerhouse of the cell.",
+    "confidence": "high",
+    "evidence": ["files"]
+  },
+  {
+    "question": 2,
+    "answer": "The time complexity of binary search is O(log n).",
+    "confidence": "high",
+    "evidence": ["files", "execution"]
+  },
+  {
+    "question": 3,
+    "answer": "The capital of Australia is Canberra.",
+    "confidence": "medium",
+    "evidence": ["files"]
+  },
+  {
+    "question": 4,
+    "answer": "The script completed in approximately 3.2 seconds on the test dataset.",
+    "confidence": "low",
+    "evidence": ["execution"]
+  },
+  {
+    "question": 5,
+    "answer": "The function returns None when the input list is empty.",
+    "confidence": "medium",
+    "evidence": ["files", "execution"]
+  }
+]

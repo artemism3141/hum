@@ -1,0 +1,38 @@
+services:
+
+  postgres:
+    #image: postgres:18
+    image: postgres_pgcli
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leaderboard
+      POSTGRES_PASSWORD: leaderboard
+      POSTGRES_DB: leaderboard
+      DATABASE_URL: postgresql://leaderboard:leaderboard@postgres:5432/leaderboard
+    volumes:
+      - ./data/pgdata:/var/lib/postgresql
+    networks:
+      - leaderboard
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U leaderboard"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  leaderboard:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://leaderboard:leaderboard@postgres:5432/leaderboard
+    ports:
+      - "8000:8000"
+    networks:
+      - leaderboard
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+networks:
+  leaderboard:
+    external: true
